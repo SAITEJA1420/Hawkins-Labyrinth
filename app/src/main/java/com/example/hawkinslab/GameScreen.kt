@@ -54,7 +54,7 @@ fun GameScreen(viewModel: GameViewModel) {
     LaunchedEffect(viewModel.playerFirstMove) {
         // Launched effect to increase vecna hp by 1 for every second.
         if(viewModel.playerFirstMove){
-            while(true){
+            while(!isGameOver){
                 viewModel.vecnaHp += 1
                 delay(1000)
             }
@@ -62,7 +62,7 @@ fun GameScreen(viewModel: GameViewModel) {
     }
     fun generateGrid(cells: MutableList<GameModels.Cell>) {
         cells.clear()
-        val exitIndex = (1 until 19).random()
+        val exitIndex = (1 until 25).filter{ it != 20}.random()
         for (i in 0 until 25) {
             cells.add(
                 GameModels.Cell(
